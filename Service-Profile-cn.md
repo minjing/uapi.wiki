@@ -1,5 +1,5 @@
 ## 有用的链接
-[[English|Service Profile.md]]
+[[English|Service-Profile]]
 
 ## Introduction
 
