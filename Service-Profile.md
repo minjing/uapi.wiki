@@ -1,5 +1,5 @@
 ## Useful Links
-[[中文版|cn/Service-Profile.md]]
+[[中文版|cn/Service-Profile]]
 
 ## Introduction
 
