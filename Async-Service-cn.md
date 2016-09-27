@@ -45,5 +45,6 @@ call方法的第一个参数是一个Runnable接口，用于调用服务，我�
 IAsyncService的call方法支持一个可选参数options，当前只支持一个参数TimeOut，用来指定该call的超时时间，如果没有指定则没有超时限制。该选项的类型是IntervalTime。
 
 ## 配置
-| Configurable Path | Configuration Type | Description | Is Required | Default Value (Behavior) |
-| service.async.time-of-check | IntervalTime | 指定异步服务调用的time out检查时间间隔| 否 | 10s |
+| 配置路径                     | 配置类型       | 描述                              | 是否必须 | 默认值（行为） |
+|:----------------------------|:-------------|:----------------------------------|-------:|-------------:|
+| service.async.time-of-check | IntervalTime | 指定异步服务调用的time out检查时间间隔 | 否      | 10s          |
