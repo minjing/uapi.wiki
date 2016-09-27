@@ -1,13 +1,14 @@
-## 导航
-[[English|Async-Service]]
+## Navigation
+[[中文|Async-Service-cn]]
+
 [[Home|Home]]
 
-## 简介
-在框架中注册的服务的方法的调用基本是基于同步调用的，也就是说调用代码和被调用的服务代码都是运行在同一个线程上，因此在被调用者代码没有返回前，调用者的代码必须等待。
-在很多情况下我们希望调用者可以基于异步的方式来调用服务代码，比如调用一个非常耗时的服务，或者从远程服务器上获取数据等。
+## Introduction
+Many of service invocation in the framework is synchronous which means the caller code and called code are running at same thread, so the caller code must wait until the called code return.
+In many cases we hope the service invocation is asynchronous based, for instance call a service method which has long time execution or receive data from a remote service ...
 
-## 使用
-首先定义一个普通的服务：
+## Get Start
+First we define a generic service:
 ```java
 @Service
 public class RealService {
@@ -17,8 +18,8 @@ public class RealService {
     }
 }
 ```
-这个服务非常简单，就是接受一个字符串，然后返回另一个字符串。
-然后我们可以通过IAsyncService来将同步调用转换成异步调用：
+The service is simple, it contains only one method which accept a string argument and return another string.
+Then we can using IAsyncService to make a service method call from synchronous to asynchronous:
 ```java
 @Service
 public class AsyncServiceCall {
@@ -39,10 +40,12 @@ public class AsyncServiceCall {
     }
 }
 ```
-首先注入了我们正真的服务RealService，之后我们又注入了一个IAsyncService的实例，在使用的时候我们使用IAsyncService的call方法来调用RealService，call方法有多个重载版本，我们这里使用了其中的一个版本，call方法会返回一个字符串，它就是call id，用来标识每个call，通过call id就可以在回调函数中知道结果是对应的哪个call.
-call方法的第一个参数是一个Runnable接口，用于调用服务，我们这里就用它调用RealService的getTitle方法，第二个参数类型是ICallSucceed接口，当服务调用（RealService.getTitle）成功后会调用该接口来通知调用者，该函数接口有两个参数，一个是call id，另一个是调用的结果。
-IAsyncService的call方法支持一个可选参数options，当前只支持一个参数TimeOut，用来指定该call的超时时间，如果没有指定则没有超时限制。该选项的类型是IntervalTime。
+First we inject RealService, then we inject a instance of IAsyncService, using IAsyncService's call method to invoke RealService to profile asynchronous functionality. The call method has multiple override version, here we use one of them. The call method return a string called Call ID which used to identify each call, using Call ID, you can find out which call can mapped call result in the call back function.
+
+The first argument of call is Runnable interface which used to invoke service, here we use it to invoke RealService.getTitle method, the second argument is ICallSucceed functional interface, when service calling succeed (call RealService.getTitle), the interface will be called to notify caller, the functional interface has two arguments, one is Call ID, the other is the calling result.
+
+IAsyncService's call method support an optional argument called options, currently it support one option named TimeOut, it is used to specify the call time out, if the option is not specified then the call has no time out, the option's type is IntervalTime.
 
 ## 配置
 | Configurable Path | Configuration Type | Description | Is Required | Default Value (Behavior) |
-| service.async.time-of-check | IntervalTime | 指定异步服务调用的time out检查时间间隔| 否 | 10s |
+| service.async.time-of-check | IntervalTime | Specify asynchronous call time out check time interval | No | 10s |
