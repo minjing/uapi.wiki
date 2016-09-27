@@ -47,5 +47,6 @@ The first argument of call is Runnable interface which used to invoke service, h
 IAsyncService's call method support an optional argument called options, currently it support one option named TimeOut, it is used to specify the call time out, if the option is not specified then the call has no time out, the option's type is IntervalTime.
 
 ## 配置
-| Configurable Path | Configuration Type | Description | Is Required | Default Value (Behavior) |
-| service.async.time-of-check | IntervalTime | Specify asynchronous call time out check time interval | No | 10s |
+| Configurable Path           | Configuration Type | Description                                            | Is Required | Default Value (Behavior) |
+|:----------------------------|:-------------------|:-------------------------------------------------------|------------:|-------------------------:|
+| service.async.time-of-check | IntervalTime       | Specify asynchronous call time out check time interval | No          | 10s                      |
