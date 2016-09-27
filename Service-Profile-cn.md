@@ -58,3 +58,8 @@ matching是个枚举属性，可以使用的值为：satisfy-any和satisfy-all�
 
 ### tags
 tags属性可以定义1个或多个Tag。
+
+## 可配置属性
+| 配置路径 | 配置类型 | 配置描述 | 是否必须 | 默认值（行为） |
+| app.active-profile | 字符串 | 指定当前激活的profile的名称 | 否 | 默认的profile将load所有的service |
+| profiles | List | 包含1个或多个profile的定义 | 否 | 无 |
