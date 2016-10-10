@@ -1,7 +1,7 @@
 ## Navigation
 [[中文|Service-Profile-cn]]
 
-[[首页|Home]]
+[[Home|Home]]
 
 ## Introduction
 Service profile can make the framework decide which services can be loaded or which services should be excluded when loading service.
@@ -59,7 +59,8 @@ The matching property is a enumeration property, available value are: satisfy-al
 ### tags
 The tags property can define one or more Tag.
 
-## 可配置属性
-| Configurable Path | Configuration Type | Description | Is Required | Default Value (Behavior) |
-| app.active-profile | String | Specified currently active profile for the application | No | Default profile will load all of services |
-| profiles | List | Including one or more profile definition | No | No |
+## Configuration
+| Configurable Path  | Configuration Type | Description                              | Is Required | Default Value (Behavior)                 |
+| ------------------ | ------------------ | ---------------------------------------- | ----------- | ---------------------------------------- |
+| app.active-profile | String             | Specified currently active profile for the application | No          | Default profile will load all of services |
+| profiles           | List               | Including one or more profile definition | No          | No                                       |

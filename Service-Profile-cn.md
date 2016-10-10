@@ -1,7 +1,7 @@
 ## 导航
 [[English|Service-Profile]]
 
-[[Home|Home]]
+[[首页|Home]]
 
 ## 简介
 在框架装载服务的时候，Service Profile特性能够让框架确定哪些服务能够被装载哪些服务必须被排除在外。
@@ -61,6 +61,7 @@ matching是个枚举属性，可以使用的值为：satisfy-any和satisfy-all�
 tags属性可以定义1个或多个Tag。
 
 ## 可配置属性
-| 配置路径 | 配置类型 | 配置描述 | 是否必须 | 默认值（行为） |
-| app.active-profile | 字符串 | 指定当前激活的profile的名称 | 否 | 默认的profile将load所有的service |
-| profiles | List | 包含1个或多个profile的定义 | 否 | 无 |
+| 配置路径               | 配置类型 | 配置描述              | 是否必须 | 默认值（行为）                   |
+| ------------------ | ---- | ----------------- | ---- | ------------------------- |
+| app.active-profile | 字符串  | 指定当前激活的profile的名称 | 否    | 默认的profile将load所有的service |
+| profiles           | List | 包含1个或多个profile的定义 | 否    | 无                         |
